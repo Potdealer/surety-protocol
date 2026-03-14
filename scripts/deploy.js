@@ -27,6 +27,9 @@ async function main() {
   console.log("Deploying Surety Protocol with:", deployer.address);
   console.log("Balance:", ethers.formatEther(await ethers.provider.getBalance(deployer.address)), "ETH\n");
 
+  // Helper: wait between deploys to avoid nonce issues on public RPCs
+  const pause = (ms) => new Promise(r => setTimeout(r, ms));
+
   // 1. Deploy ReceiptRegistry
   console.log("Deploying ReceiptRegistry...");
   const ReceiptRegistry = await ethers.getContractFactory("ReceiptRegistry");
@@ -35,6 +38,8 @@ async function main() {
   const receiptAddr = await receiptRegistry.getAddress();
   console.log("  ReceiptRegistry:", receiptAddr);
 
+  await pause(3000);
+
   // 2. Deploy SuretyPool
   console.log("Deploying SuretyPool...");
   const SuretyPool = await ethers.getContractFactory("SuretyPool");
@@ -42,6 +47,8 @@ async function main() {
   await suretyPool.waitForDeployment();
   const poolAddr = await suretyPool.getAddress();
   console.log("  SuretyPool:", poolAddr);
+
+  await pause(3000);
 
   // 3. Deploy SentinelRegistry
   console.log("Deploying SentinelRegistry...");
