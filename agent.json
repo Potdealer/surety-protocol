@@ -1,0 +1,10 @@
+{
+  "name": "Surety",
+  "description": "Trust infrastructure layer for AI agent economy",
+  "operator": "0x2460F6C6CA04DD6a73E9B5535aC67Ac48726c09b",
+  "erc8004Identity": 19115,
+  "services": ["receipt_minting", "insurance_underwriting", "claims_processing", "bad_actor_detection"],
+  "tools": ["hardhat", "ethers.js", "erc-8004"],
+  "techStack": ["solidity", "javascript", "base"],
+  "taskCategories": ["smart_contract_dev", "security", "defi"]
+}
